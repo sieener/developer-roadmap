@@ -1,0 +1,41 @@
+description = "A chained workflow to create a Zettelkasten note from an external source (URL or text) by first ingesting it, then integrating it into the vault."
+
+prompt = '''
+# Workflow: Create Zettelkasten Note from External Source
+
+## Objective
+This workflow combines two distinct phases to create a well-formed Zettelkasten note from an external source (like a URL or text).
+
+## Variables
+# Provide EITHER a URL or text content, not both.
+source_url: [Provide the URL to crawl here, or leave blank]
+source_content: """
+[Paste text content here, or leave blank]
+"""
+
+---
+
+## Execution Plan
+
+### Phase 1: Ingest Source Content
+
+1.  **Load Instructions:** Read and internalize the prompt instructions located in `/Users/jason/Developer/obsidian/CS/.gemini/commands/crawler.prompt.toml`.
+2.  **Execute Ingestion:** Apply those instructions to the `source_url` or `source_content` provided above.
+3.  **Identify Output:** Determine the full path of the new markdown file created in the `zz.original-source/` directory. This file will be the input for the next phase.
+
+**Completion Check for Phase 1:** A new `src-....md` file exists in the `zz.original-source/` directory.
+
+---
+
+### Phase 2: Integrate as Zettelkasten Note
+
+1.  **Load Instructions:** Read and internalize the prompt instructions located in `/Users/jason/Developer/obsidian/CS/.gemini/commands/obsidian-note.prompt.toml`.
+2.  **Execute Integration:** Apply those instructions to the new file created in Phase 1. This includes:
+    *   Determining the correct final name and location.
+    *   Applying the 'literature' note template and frontmatter.
+    *   Structuring the content.
+    *   Linking to other notes and updating MOCs.
+3.  **Cleanup:** After the new note is successfully created and integrated, delete the temporary source file from the `zz.original-source/` directory.
+
+**Completion Check for Phase 2:** A new, correctly named and formatted note exists in the vault, the MOC is updated, and the temporary source file is gone.
+'''

@@ -1,0 +1,31 @@
+{
+   "mcpServers": {
+      "context7": {
+         "command": "npx",
+         "args": [
+            "-y",
+            "@upstash/context7-mcp@latest"
+         ]
+      },
+      "github": {
+         "command": "npx",
+         "args": [
+            "-y",
+            "@modelcontextprotocol/server-github",
+            "--stdio"
+         ]
+      },
+      "memory": {
+         "command": "npx",
+         "args": [
+            "-y",
+            "@modelcontextprotocol/server-memory",
+            "--stdio"
+         ]
+      }
+   },
+   "extends": "../mcp.json",
+   "environment": {
+      "GEMINI_WORKSPACE": "/Users/jason/Developer/z-lab/fe_app/angular_app"
+   }
+}

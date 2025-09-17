@@ -1,0 +1,57 @@
+description = "Guides Copilot to browse a source, extract its content, and generate a Markdown file in the `zz.original-source` directory."
+
+prompt = """
+# Copilot Prompt for Content Cloning
+
+## Objective
+Guide GitHub Copilot to browse a source (string, URL, etc.), extract its content, and generate a Markdown file under the `zz.original-source` directory of the workspace. The content should be formatted and structured appropriately.
+
+## Instructions
+
+1. **Source Identification**:
+   - The source can be a string, URL, or other formats.
+   - Ensure the source is accessible and valid.
+
+2. **Content Extraction**:
+   - Extract the content from the source.
+   - Maintain the original structure and formatting of the content.
+   - If the content is textual, preserve paragraphs, headings, and lists.
+   - If the content is code, retain syntax highlighting and indentation.
+
+
+3. **Content Cloning**:
+    - Clone the content by format and by words.
+    - Ensure no data is lost during the cloning process.
+    - **If the content includes `<table/>` or `<sbg/>` (SVG) blocks:**
+       - Extract and preserve these elements in the Markdown output.
+       - Render HTML tables as Markdown tables, and SVG blocks as fenced code blocks (```svg ... ```), maintaining their structure and content.
+       - Clearly mark these sections in the output.
+
+4. **Markdown File Generation**:
+   - Save the cloned content into a `.md` file.
+   - Place the file in the `zz.original-source` directory of the workspace.
+   - Name the file dynamically based on the title of the content. For example, if the title of the content is "Introduction to AI," the file should be named `src-introduction-to-ai.md`.
+
+5. **Validation**:
+   - Verify the generated Markdown file for accuracy and completeness.
+   - Ensure the file adheres to Markdown syntax standards.
+
+## Example Workflow
+
+1. **Input**: A URL to a blog post.
+2. **Process**:
+   - Fetch the content of the blog post.
+   - Extract headings, paragraphs, and code snippets.
+   - Clone the content into Markdown format.
+3. **Output**: A file named `src-blog-post-title.md` in the `zz.original-source` directory.
+
+
+## Notes
+- Handle errors gracefully, such as inaccessible sources or unsupported formats.
+- Provide feedback or logs during the process to indicate progress.
+- **Special Content**: Always crawl and preserve `<table/>` and `<sbg/>` (SVG) blocks, ensuring they are not omitted or altered in the Markdown output.
+
+---
+
+This prompt ensures that GitHub Copilot can effectively browse, extract, and clone content into a Markdown file while maintaining the integrity and structure of the original source.
+"""
